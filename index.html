@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Resto-Morriña · Cocina de origen · Colonia</title>
+  <!-- Google Fonts: mezcla serif elegante + sans moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===========================
+       NUEVO ESTILO (solo CSS)
+       Elegante · moderno · marítimo-gourmet
+       =========================== */
+
+    :root{
+      --navy: #071827;         /* fondo profundo, elegante */
+      --terracota: #b15a3f;    /* acento cálido (pulpo/tejados) */
+      --sand: #f6efe8;         /* fondo cálido */
+      --muted: #6b7b7d;        /* texto secundario */
+      --text: #122022;         /* texto primario */
+      --card: #fffefc;         /* cards */
+      --glass: rgba(255,255,255,0.6);
+      --radius: 18px;
+      --maxw: 1280px;
+      --shadow-lg: 0 30px 60px rgba(2,8,14,0.18);
+      --shadow-sm: 0 10px 24px rgba(2,8,14,0.06);
+      --accent-grad: linear-gradient(135deg,var(--terracota),#8f3f2c);
+    }
+
+    /* reset minimal */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, var(--sand), #ffffff 40%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      font-size:16px;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:0 32px;
+    }
+
+    /* Typography editorial */
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; color:var(--text); margin:0 }
+    p { color:var(--muted); margin:0 }
+
+    /* Header — refinado */
+    .site-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:28px 0;
+      border-bottom:1px solid rgba(18,32,34,0.04);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+      position:sticky;
+      top:0;
+      z-index:90;
+      backdrop-filter: blur(6px);
+    }
+    .logo{
+      font-family:'Playfair Display', serif;
+      font-size:1.75rem;
+      font-weight:700;
+      letter-spacing:0.6px;
+      color:var(--navy);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .logo span{ color:var(--terracota); display:inline-block; transform:translateY(-2px); }
+
+    .nav a{
+      margin-left:34px;
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      font-size:0.85rem;
+      text-transform:uppercase;
+      letter-spacing:1.2px;
+      padding:8px 10px;
+      border-radius:10px;
+      transition: all .22s ease;
+    }
+    .nav a:hover{
+      color:var(--navy);
+      transform:translateY(-2px);
+    }
+
+    /* HERO: composición editorial */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:54px;
+      align-items:center;
+      margin-bottom:80px;
+      padding-top:8px;
+    }
+
+    .hero-content .small-title{
+      display:inline-block;
+      font-size:0.72rem;
+      color:var(--terracota);
+      letter-spacing:8px;
+      text-transform:uppercase;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      font-size:3.8rem;
+      line-height:1.03;
+      color:var(--navy);
+      margin-bottom:22px;
+      text-transform:uppercase;
+      letter-spacing: -1px;
+    }
+
+    .hero p{
+      max-width:62ch;
+      font-size:1.05rem;
+      color:var(--muted);
+      margin-bottom:28px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 34px;
+      border-radius:40px;
+      font-weight:700;
+      text-decoration:none;
+      letter-spacing:1px;
+      transition: all .22s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn:hover{ transform:translateY(-3px); }
+
+    .btn--ghost{
+      background:transparent;
+      color:var(--navy);
+      border:1.5px solid rgba(18,32,34,0.06);
+    }
+    .btn--primary{
+      background:var(--accent-grad);
+      color:white;
+      box-shadow: var(--shadow-sm);
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    /* HERO IMAGE panel — elegante, con textura y overlay */
+    .hero-image{
+      background:linear-gradient(135deg, rgba(241,234,226,0.9), rgba(255,255,255,0.8));
+      padding:44px 36px;
+      border-radius:22px;
+      box-shadow: var(--shadow-lg);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* subtle decorative wave */
+    .hero-image::before{
+      content:'';
+      position:absolute;
+      inset:auto -10% -40% -10%;
+      height:220px;
+      background: radial-gradient(closest-side, rgba(177,90,63,0.06), transparent 40%);
+      transform:rotate(-8deg);
+      pointer-events:none;
+    }
+
+    .hero-sub{
+      font-size:0.83rem;
+      letter-spacing:5px;
+      margin-bottom:10px;
+      display:block;
+      color:var(--terracota);
+      font-weight:700;
+    }
+
+    .hero-quote{
+      font-family:'Playfair Display';
+      font-size:2.2rem;
+      color:var(--navy);
+      margin:6px 0 18px;
+      text-transform:capitalize;
+      letter-spacing:0.4px;
+    }
+
+    /* concept band — thinner and elevated */
+    .concept-band{
+      padding:56px 0;
+      border-top:1px solid rgba(18,32,34,0.03);
+      border-bottom:1px solid rgba(18,32,34,0.03);
+      margin:48px 0;
+      text-align:center;
+      background: linear-gradient(180deg, transparent, rgba(246,239,232,0.35));
+      border-radius:12px;
+    }
+    .concept-phrase{
+      font-size:2.1rem;
+      max-width:920px;
+      margin:0 auto;
+      color:var(--navy);
+      line-height:1.2;
+    }
+
+    /* featured dish — refined grid */
+    .featured-dish{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:48px;
+      align-items:center;
+      margin:72px 0;
+    }
+    .dish-text .tag, .dish-text .tag::after{
+      display:block;
+    }
+    .dish-text .tag{
+      font-size:0.72rem;
+      letter-spacing:8px;
+      text-transform:uppercase;
+      color:var(--terracota);
+      font-weight:700;
+      margin-bottom:10px;
+    }
+    .dish-text h3{
+      font-size:2.4rem;
+      margin-bottom:14px;
+    }
+    .dish-desc{
+      color:var(--muted);
+      font-size:1.03rem;
+      line-height:1.65;
+      margin-bottom:22px;
+    }
+
+    .dish-visual{
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(246,239,232,0.8));
+      padding:46px 36px;
+      border-radius:16px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      box-shadow:var(--shadow-sm);
+      text-align:center;
+    }
+    .dish-icon{ font-size:4.6rem; color:var(--terracota); margin-bottom:12px; }
+    .dish-visual span{ display:block; font-size:1.4rem; font-weight:700; color:var(--navy); }
+
+    /* menu grid — airy cards */
+    .menu-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:30px;
+      margin-top:36px;
+    }
+    .menu-item{
+      background:var(--card);
+      padding:28px 22px;
+      border-radius:14px;
+      border:1px solid rgba(18,32,34,0.03);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .menu-item i{ font-size:1.9rem; color:var(--terracota); margin-bottom:20px; }
+    .menu-item h4{ font-size:1.25rem; margin-bottom:10px; color:var(--navy) }
+    .menu-item p{ color:var(--muted); flex:1 }
+    .menu-item:hover{
+      transform:translateY(-8px);
+      box-shadow: 0 30px 60px rgba(15,20,22,0.08);
+      border-color: rgba(177,90,63,0.12);
+    }
+
+    /* info section — two-column card */
+    .info-section{
+      background: linear-gradient(180deg, rgba(246,239,232,0.6), rgba(255,255,255,0.6));
+      padding:54px 48px;
+      margin:80px 0;
+      border-radius:14px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:start;
+    }
+    .info-block h5{ font-size:0.72rem; letter-spacing:8px; color:var(--terracota); text-transform:uppercase; margin-bottom:18px; font-weight:700 }
+    .info-block h2{ font-size:1.9rem; margin-bottom:18px; color:var(--navy) }
+    .info-detail{
+      display:flex;align-items:center;gap:16px;margin-bottom:14px;color:var(--navy); font-size:1.05rem;
+    }
+    .info-detail i{ color:var(--terracota); font-size:1.4rem; width:28px }
+
+    .hours{ list-style:none; padding:0; margin-top:6px }
+    .hours li{
+      padding:10px 0; display:flex; justify-content:space-between; border-bottom:1px dashed rgba(18,32,34,0.04); color:var(--navy);
+    }
+
+    /* testimonial — accentuated */
+    .testimonial{
+      text-align:center;
+      padding:60px 40px;
+      border-radius:14px;
+      border:1px solid rgba(18,32,34,0.03);
+      margin:80px 0;
+      background: #ffffff;
+      box-shadow:0 18px 40px rgba(2,8,14,0.04);
+    }
+    .testimonial i{ color:var(--terracota); font-size:1.9rem; margin-bottom:16px }
+    .testimonial p{ font-size:1.3rem; font-family:'Playfair Display'; color:var(--navy); max-width:900px; margin:0 auto 18px; line-height:1.45 }
+    .testimonial-author{ display:block; color:var(--muted); font-size:0.85rem; letter-spacing:3px; text-transform:uppercase }
+
+    /* map placeholder */
+    .map-placeholder{ background: linear-gradient(180deg, rgba(177,90,63,0.04), rgba(246,239,232,0.22)); padding:72px 20px; text-align:center; border-radius:12px; margin:60px 0 }
+    .map-placeholder i{ font-size:2.6rem; color:var(--terracota); margin-bottom:12px }
+
+    /* footer */
+    footer{ padding:60px 0 30px; text-align:center; border-top:1px solid rgba(18,32,34,0.03); color:var(--muted); font-size:0.85rem; letter-spacing:1px; text-transform:uppercase }
+
+    /* small screens */
+    @media (max-width:1000px){
+      .container{ padding:0 20px }
+      .hero{ grid-template-columns: 1fr; gap:28px; margin-bottom:48px }
+      .hero h1{ font-size:2.6rem }
+      .concept-phrase{ font-size:1.6rem }
+      .featured-dish{ grid-template-columns:1fr; gap:28px; margin:48px 0 }
+      .menu-grid{ grid-template-columns:1fr }
+      .info-section{ grid-template-columns:1fr }
+      .nav{ display:none }
+    }
+
+    /* micro interactions: focus visible */
+    a:focus, button:focus, input:focus, select:focus, textarea:focus{
+      outline: 3px solid rgba(177,90,63,0.12);
+      outline-offset: 3px;
+      border-radius:8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER – solo el nombre del restaurante -->
+    <header class="site-header">
+      <div class="logo">Resto<span>·</span>Morriña</div>
+      <div class="nav">
+        <a href="#">historia</a>
+        <a href="#">menú</a>
+        <a href="#">reservas</a>
+        <a href="#">contacto</a>
+      </div>
+    </header>
+
+    <!-- HERO: frase contundente, como en Chambao -->
+    <div class="hero">
+      <div class="hero-content">
+        <div class="small-title">COLONIA DEL SACRAMENTO · DESDE 1998</div>
+        <h1>COCINA DE ORIGEN,<br>ALMA RIOPLATENSE</h1>
+        <p>Pulpo a la plancha, cazuela de mariscos y la calidez de un equipo que recibe como en casa. En el corazón del Barrio Histórico.</p>
+        <a href="#" class="btn btn--ghost">EXPLORAR MENÚ</a>
+      </div>
+      <div class="hero-image">
+        <span class="hero-sub">ARQUITECTO ODRIOZOLA 215</span>
+        <div class="hero-quote">Morriña</div>
+        <div style="width: 60px; height: 2px; background: var(--terracota); margin: 20px;"></div>
+        <p style="font-family: 'Playfair Display'; font-size: 1.2rem; color: var(--navy);">Pulpo · Tannat · Historia</p>
+      </div>
+    </div>
+
+    <!-- FRASE CONCEPTUAL (repetición elegante, como Chambao) -->
+    <div class="concept-band">
+      <h5>RESTAURANTE EN COLONIA · SABORES QUE INSPIRAN</h5>
+      <div class="concept-phrase">Almuerzos y cenas con sabor a Morriña.<br>Redescubrí la cocina del Río de la Plata.</div>
+    </div>
+
+    <!-- PLATO EMBLEMÁTICO: PULPO A LA PLANCHA -->
+    <div class="featured-dish">
+      <div class="dish-text">
+        <span class="tag">PLATO ESTRELLA</span>
+        <h3>Pulpo a la plancha</h3>
+        <p class="dish-desc">Pulpo tierno, marcado a la perfección, con pimentón de la Vera y aceite de oliva uruguayo. Acompañado de crema de batata y chips de boniato. El sabor que vuelve locos a nuestros comensales.</p>
+        <a href="#" class="btn btn--primary">CONOCER MÁS</a>
+      </div>
+      <div class="dish-visual">
+        <i class="fas fa-octopus dish-icon"></i>
+        <span style="font-size: 1.8rem; font-family: 'Playfair Display'; color: var(--navy);">Pulpo Morriña</span>
+        <span style="margin-top: 15px; color: var(--muted);">con pimentón ahumado</span>
+      </div>
+    </div>
+
+    <!-- MENÚ DESTACADO (tres platos) -->
+    <div style="margin: 80px 0;">
+      <span class="overline" style="color:var(--terracota);">NUESTRA CARTA</span>
+      <h2 style="font-size: 2.4rem; margin-bottom: 20px;">Sabores del puerto y la pampa</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <i class="fas fa-fish"></i>
+          <h4>Cazuela de mariscos</h4>
+          <p>Caldo profundo de camarón, mejillones, calamar y pescado de roca, con toque de ají molido.</p>
+        </div>
+        <div class="menu-item">
+          <i class="fas fa-drumstick-bite"></i>
+          <h4>Chivito al plato</h4>
+          <p>El clásico uruguayo: lomo, panceta, huevo, jamón, morrón, lechuga, tomate y papas.</p>
+        </div>
+        <div class="menu-item">
+          <i class="fas fa-wine-bottle"></i>
+          <h4>Tannat & Carménère</h4>
+          <p>Selección de bodegas familiares de Colonia y Canelones. Copas o botellas.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 50px;">
+        <a href="#" class="btn btn--ghost">VER CARTA COMPLETA</a>
+      </div>
+    </div>
+
+    <!-- TESTIMONIO (real, basado en reseñas) -->
+    <div class="testimonial">
+      <i class="fas fa-quote-right"></i>
+      <p>“El pulpo a la plancha es el mejor que comí en Uruguay. La atención de Nelson es inolvidable, te hace sentir en casa. Un rincón imperdible de Colonia.”</p>
+      <span class="testimonial-author">— MARIANA G. · TRIPADVISOR</span>
+    </div>
+
+    <!-- INFORMACIÓN ESENCIAL: horarios, ubicación, contacto -->
+    <div class="info-section">
+      <div class="info-block">
+        <h5>VISÍTANOS</h5>
+        <h2>Barrio Histórico,<br>Colonia del Sacramento</h2>
+        <div class="info-detail">
+          <i class="fas fa-location-dot"></i>
+          <span>Arquitecto Miguel Angel Odriozola 215</span>
+        </div>
+        <div class="info-detail">
+          <i class="fas fa-phone-alt"></i>
+          <span>+598 91 932 688</span>
+        </div>
+        <div class="info-detail">
+          <i class="fas fa-envelope"></i>
+          <span>reservas@restomorriña.com.uy</span>
+        </div>
+        <div style="margin-top: 28px;">
+          <a href="#" class="btn btn--primary">RESERVAR MESA</a>
+        </div>
+      </div>
+      <div class="info-block">
+        <h5>HORARIOS</h5>
+        <ul class="hours">
+          <li><span>Lunes</span> <span>11:00 – 16:00</span></li>
+          <li><span>Martes</span> <span style="color:var(--terracota);">CERRADO</span></li>
+          <li><span>Miércoles - Jueves</span> <span>11:00 – 20:00</span></li>
+          <li><span>Viernes - Domingo</span> <span>11:00 – 23:30</span></li>
+        </ul>
+        <p style="margin-top: 20px; color: var(--muted); font-style: italic;">Cocina continua. Último pedido 30 min antes del cierre.</p>
+      </div>
+    </div>
+
+    <!-- UBICACIÓN (simulación de mapa) -->
+    <div class="map-placeholder">
+      <i class="fas fa-map-location-dot"></i>
+      <p style="font-size: 1.5rem; font-family: 'Playfair Display'; margin-bottom: 10px;">A pasos de la Puerta de la Ciudadela</p>
+      <p style="color: var(--navy); margin-bottom: 20px;">Arquitecto Odriozola 215 · Colonia del Sacramento</p>
+      <div style="width: 100%; height: 2px; background: var(--terracota); max-width: 200px; margin: 20px auto;"></div>
+      <span style="letter-spacing: 4px; font-size: 0.7rem;">CÓMO LLEGAR</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div style="margin-bottom: 30px;">
+        <i class="fas fa-utensils" style="color: var(--terracota); font-size: 2rem;"></i>
+      </div>
+      <div style="font-family: 'Playfair Display'; font-size: 1.8rem; color: var(--navy); margin-bottom: 20px;">Resto·Morriña</div>
+      <p style="text-transform: none; letter-spacing: 1px; margin-bottom: 20px;">Cocina de origen con vista al Río de la Plata.</p>
+      <p>© 2026 RESTO-MORRIÑA · TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+  </div> <!-- fin container -->
+</body>
+</html>
